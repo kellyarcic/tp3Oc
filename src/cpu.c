@@ -1,5 +1,6 @@
 #include "../include/cpu.h"
 #include <stdio.h>
+#include <stdlib.h> 
 
 void carregarPrograma(CPU *cpu, Instrucao *programa, int tamanho){
     cpu->programa = programa;
@@ -81,6 +82,43 @@ void executarCPU(CPU *cpu, RAM *ram, MMU *mmu){
                 printf("\nOpcode invalido.\n");
                 break;
         }
+        
         cpu->pc++;
+
+        // Verifica se há uma interrupção a ser tratada (Exceto se a instrução foi um HALT)
+        if (cpu->opcode != -1) {
+            int probabilidade = rand() % 100; // Gera número de 0 a 99
+            
+            // Define uma chance de interrupção (ex: 10% de chance)
+            if (probabilidade < 10) { 
+                printf("\n>>> [INTERRUPÇÃO DETECTADA] <<<\n");
+
+                // 1. Salva o contexto do programa corrente
+                int pcAnterior = cpu->pc;
+                int opcodeAnterior = cpu->opcode;
+                Instrucao *programaAnterior = cpu->programa;
+                int tamanhoAnterior = cpu->tamanhoPrograma;
+
+                // 2. Carrega as instruções do Tratador de Interrupção (TI)
+                // Nota: cpu->programaTratador e cpu->tamanhoTratador devem estar declarados na struct CPU no seu cpu.h
+                cpu->programa = cpu->programaTratador;
+                cpu->tamanhoPrograma = cpu->tamanhoTratador;
+                cpu->pc = 0;
+                cpu->opcode = 0;
+
+                printf("-> Executando o Tratador de Interrupcao...\n");
+                
+                // 3. Executa o Tratador de Interrupção recursivamente até o seu término
+                executarCPU(cpu, ram, mmu);
+
+                // 4. Restaura o contexto do programa original
+                cpu->programa = programaAnterior;
+                cpu->tamanhoPrograma = tamanhoAnterior;
+                cpu->pc = pcAnterior;
+                cpu->opcode = opcodeAnterior;
+
+                printf(">>> [FIM DA INTERRUPÇÃO] - Retornando ao programa principal <<<\n\n");
+            }
+        }
     }
 }

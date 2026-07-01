@@ -15,9 +15,13 @@ typedef struct {
     int hitsC2, missesC2;
     int hitsC3, missesC3;
     int acessosRAM;
-    int custoTotal;
     
-    unsigned long long relogioLRU; // Marcador de tempo lógico para o LRU
+    // --- NOVOS CONTADORES TP3 ---
+    int hitsRAM, missesRAM;
+    int acessosDisco;
+    
+    int custoTotal;
+    unsigned long long relogioLRU; 
 } MMU;
 
 MMU* inicializarMMU(int t1, int t2, int t3);
