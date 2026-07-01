@@ -1,0 +1,6 @@
+simulador
+*.o
+bloco_*.txt
+disco/bloco_*.txt
+.vscode/
+gerador

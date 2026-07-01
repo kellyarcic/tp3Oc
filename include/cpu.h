@@ -6,12 +6,14 @@
 #include "mmu.h"
 
 typedef struct {
+    Instrucao *programa;
+    int tamanhoPrograma;
+    Instrucao *programaTratador; // Adicionado para o TP3
+    int tamanhoTratador;         // Adicionado para o TP3
+    int pc;
+    int opcode;
     int registrador1;
     int registrador2;
-    int pc;
-    Instrucao *programa;
-    int opcode;
-    int tamanhoPrograma;
 } CPU;
 
 void carregarPrograma(CPU *cpu, Instrucao *programa, int tamanho);
