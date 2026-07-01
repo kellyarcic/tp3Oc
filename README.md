@@ -52,3 +52,5 @@ O projeto possui um `Makefile` configurado para facilitar a compilação e a lim
 Para gerar o executável do simulador, utilize o comando:
 ```bash
 make
+./simulador
+make clean_disco
